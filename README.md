@@ -44,7 +44,8 @@ node research/inv-lab.mjs publish             # then slowpub.mjs write
 node research/funds.mjs                       # the Indian fund study
 node research/realworld.mjs                   # real funds, no hindsight
 for s in BTCUSDT ETHUSDT SOLUSDT PAXGUSDT EURUSDT; do node research/unseen.mjs $s; done; node research/unseen.mjs   # Turtle Soup, 2020 to 2023
-node research/acceptance.mjs                  # gold breakout plan, seen and unseen years
+node research/acceptance.mjs                  # downloads hourly prices, first rough test of the gold plan
+node research/friend.mjs                      # the gold plan exactly as written, seen and unseen years
 ```
 
 Stock tests use companies listed today, so they flatter every result. Compare each strategy with its own stock list, never with zero.
