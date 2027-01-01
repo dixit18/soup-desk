@@ -2,7 +2,7 @@
 import http from 'node:http'; import fs from 'node:fs/promises'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), PORT = process.env.PORT || 4173, cache = new Map();
 const OK = { symbol: ['^NSEI', '^NSEBANK'], interval: ['5m', '1h', '1d'], range: ['1mo', '6mo', '2y'] };
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }, PUBLIC = /^\/(index\.html|css\/[\w.-]+|js\/[\w.-]+|vendor\/[\w.-]+)$/;
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml' }, PUBLIC = /^\/(index\.html|css\/[\w.-]+|js\/[\w.-]+|vendor\/[\w.-]+|data\/signals\.json)$/;
 http.createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x'), send = (c, b, t = 'application/json') => { r.writeHead(c, { 'content-type': t, 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' }); r.end(b); };
   try {

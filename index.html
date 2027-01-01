@@ -1,17 +1,18 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soup Desk: false-break signals and dummy trading</title><meta name="description" content="Live Turtle Soup signals with the reason, the risk and the tested result for each one.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23123a3f'/%3E%3Cpath d='M4 19h24' stroke='%238fb3b3' stroke-width='2' stroke-dasharray='3 3'/%3E%3Cpath d='M5 11l6 5 5 9 4-11 7-6' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Soup Desk: test strategies with dummy money</title><meta name="description" content="Live Turtle Soup signals with the reason, the risk and the tested result for each one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cfc2f2'/%3E%3Cpath d='M4 19h24' stroke='%237d6fb0' stroke-width='2' stroke-dasharray='3 3'/%3E%3Cpath d='M5 11l6 5 5 9 4-11 7-6' fill='none' stroke='%232b2440' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
 <link rel="stylesheet" href="css/app.css"></head><body>
-<header class="top"><h1>Soup Desk</h1><div class="rail" id="rail" aria-label="Trading windows today"></div><div class="conn" id="conn" role="status">Not started</div><button class="go" id="power">Start</button></header>
-<main class="desk">
+<header class="top"><h1>Soup Desk</h1><nav aria-label="Pages"><button data-go="compare">Compare</button><button data-go="desk">Live desk</button><button data-go="picks">Stock picks</button><button data-go="learn">Learn</button></nav><div class="rail" id="rail" aria-label="Trading windows today"></div><div class="conn" id="conn" role="status">Not started</div><button class="go" id="power">Start</button></header>
+<main><div data-view="compare" id="compare" class="page"></div><div data-view="picks" id="picks" class="page" hidden></div><div data-view="learn" id="learn" class="page" hidden></div>
+<div data-view="desk" id="desk" hidden><div class="desk">
   <section class="markets" aria-label="Markets"><div class="tfs" id="tfs" role="group" aria-label="Timeframe"></div><div id="markets"></div></section>
   <section class="stage" aria-label="Chart"><div class="stagehead" id="stagehead"></div><div id="chart"></div>
     <div class="intro" id="intro"><svg viewBox="0 0 600 220" aria-hidden="true"><path class="lvl" d="M20 140H580"/><path class="px" d="M20 60L70 95 115 78 160 140 205 92 255 112 300 84 345 128 385 190 420 132 462 104 500 62 580 30"/><circle class="dot" cx="385" cy="190" r="6"/></svg>
       <h2>Price breaks an old low, traps sellers, then turns.</h2><p>This desk watches for that moment live, tells you whether to buy or sell, and shows why. Take the trades with dummy money.</p><button class="go big" id="start2">Start watching</button><p class="fine" id="introfact"></p></div></section>
   <aside class="ticket" id="ticket" aria-live="polite"></aside>
-</main>
-<section class="book"><div class="tabs" role="tablist" id="tabs"></div><div id="panel" role="tabpanel"></div></section>
-<footer>Practice tool, not financial advice. Crypto, gold and euro prices come from Binance. Signals use closed candles only and never change afterwards.</footer>
+</div>
+<section class="book"><div class="tabs" role="tablist" id="tabs"></div><div id="panel" role="tabpanel"></div></section></div></main>
+<footer>Practice tool, not financial advice. Live prices come from Binance. Stock prices come from Yahoo and update once a day. Dummy trades are saved only in this browser.</footer>
 <div id="toasts" role="alert"></div>
-<script src="vendor/gsap.js"></script><script src="vendor/lightweight-charts.js"></script><script type="module" src="js/app.js"></script></body></html>
+<script src="vendor/gsap.js"></script><script src="vendor/lightweight-charts.js"></script><script type="module" src="js/app.js"></script><script type="module" src="js/views.js"></script></body></html>

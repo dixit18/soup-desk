@@ -2,7 +2,7 @@
 import { MARKETS } from './markets.js'; import { PAIRS, MIN, DEFAULTS } from './engine.js';
 const KEY = 'soup-desk-v1', def = { trades: [], settings: { account: 10000, risk: 0.5, tf: '15m', near: false, auto: false, sound: true, api: '' } };
 let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
-export const db = { trades: saved.trades || [], settings: { ...def.settings, ...saved.settings } };
+export const db = { trades: saved.trades || [], baskets: saved.baskets || [], lab: saved.lab || { tries: 0, exams: 0 }, settings: { ...def.settings, ...saved.settings } };
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} };
 const same = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
 export const open = () => db.trades.filter(t => !t.closeT), closed = () => db.trades.filter(t => t.closeT);

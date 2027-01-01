@@ -132,7 +132,7 @@ document.addEventListener('click', e => { const q = s => e.target.closest(s); le
   else if (q('#notify')) Notification.requestPermission().then(renderPanel);
   else if (q('#csv')) { const k = ['openT', 'closeT', 'sym', 'pk', 'dir', 'entry', 'stop', 'target', 'exit', 'how', 'r', 'money'], u = URL.createObjectURL(new Blob([[k, ...db.trades.map(t => k.map(c => /T$/.test(c) && t[c] ? new Date(t[c]).toISOString() : t[c] ?? ''))].map(r => r.join(',')).join('\n')], { type: 'text/csv' })), a = document.createElement('a'); a.href = u; a.download = 'dummy-trades.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1e3); } });
 document.addEventListener('change', e => { if (e.target.id === 'near') { cfg.near = e.target.checked; J.save(); renderPanel(); } });
-document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; Object.assign(cfg, { account: +f.account.value, risk: +f.risk.value, auto: f.auto.checked, sound: f.sound.checked, api: f.api.value.trim() }); J.save(); toast('Settings saved', ''); renderAll(); });
+document.addEventListener('submit', e => { if (e.target.id !== 'form') return; e.preventDefault(); const f = e.target; Object.assign(cfg, { account: +f.account.value, risk: +f.risk.value, auto: f.auto.checked, sound: f.sound.checked, api: f.api.value.trim() }); J.save(); toast('Settings saved', ''); renderAll(); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) document.title = 'Soup Desk'; });
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { chart?.theme(); drawChart(); });
 setInterval(() => { renderRail(); if (st.on && !st.key) renderTicket(); }, 30e3);

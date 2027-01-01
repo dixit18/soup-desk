@@ -1,0 +1,13 @@
+// Long daily history for the slow strategies. Adjusted closes from Yahoo, fund values from mfapi.in.
+import fs from 'node:fs'; const D = new URL('./data/', import.meta.url), UA = { 'User-Agent': 'Mozilla/5.0' };
+const csv = t => t.trim().split(/\r?\n/).map(l => (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) || []).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '')));
+const sp = csv(await (await fetch('https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv')).text()), h = sp[0];
+const us = sp.slice(1).filter(r => r[0]).map(r => ({ s: r[0].replace('.', '-'), name: r[1], sector: r[2], added: /^\d{4}-\d\d-\d\d/.test(r[h.indexOf('Date added')]) ? r[h.indexOf('Date added')].slice(0, 10) : null }));
+const ni = csv(await (await fetch('https://archives.nseindia.com/content/indices/ind_nifty200list.csv', { headers: UA })).text()).slice(1).filter(r => r[2]).map(r => ({ s: r[2] + '.NS', name: r[0], sector: r[1], added: null }));
+async function day(s) { for (let a = 0; ; a++) { try { const r = await fetch(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(s)}?interval=1d&period1=946684800&period2=${Math.floor(Date.now() / 1000)}`, { headers: UA, signal: AbortSignal.timeout(20000) }); if (r.status === 404) return null; if (!r.ok) throw new Error(r.status);
+  const d = (await r.json()).chart.result[0], c = d.indicators.adjclose?.[0].adjclose || d.indicators.quote[0].close; return d.timestamp.map((t, i) => [Math.floor((t + d.meta.gmtoffset) / 86400), c[i]]).filter(x => x[1] > 0); } catch (e) { if (a > 3) { console.log('failed', s, e.message); return null; } await new Promise(z => setTimeout(z, 1500 * (a + 1))); } } }
+for (const [mk, list, idx] of [['us', us, 'SPY'], ['in', ni, '^NSEI']]) { const todo = [{ s: idx }, ...list], got = {}; let miss = 0;
+  await Promise.all([...Array(10)].map(async () => { for (let x; (x = todo.shift());) { const b = await day(x.s); if (b?.length > 300) got[x.s] = b; else miss++; } }));
+  const cnt = {}; for (const s in got) for (const [d] of got[s]) cnt[d] = (cnt[d] || 0) + 1; const days = Object.keys(cnt).map(Number).filter(d => cnt[d] > 5).sort((a, b) => a - b), ix = new Map(days.map((d, i) => [d, i])), px = {};
+  for (const s in got) { const a = Array(days.length).fill(null); for (const [d, c] of got[s]) if (ix.has(d)) a[ix.get(d)] = +c.toPrecision(7); px[s] = a; }
+  fs.writeFileSync(new URL(`stk_${mk}.json`, D), JSON.stringify({ days, idx, px, meta: Object.fromEntries(list.map(x => [x.s, x])) })); console.log(mk, Object.keys(px).length, 'series,', miss, 'missing,', days.length, 'days from', new Date(days[0] * 864e5).toISOString().slice(0, 10), '| with a join date:', list.filter(x => x.added).length); }

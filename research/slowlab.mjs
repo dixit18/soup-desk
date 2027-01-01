@@ -1,0 +1,14 @@
+import fs from 'node:fs'; import { clean, RULES, top, monthEnds, eligible, mean, std } from '../js/slow.js';
+export const D = new URL('./data/', import.meta.url), COST = { us: .001, in: .0025 }, SPLIT = Date.UTC(2016, 0, 1) / 864e5;
+export function load(mk) { const d = JSON.parse(fs.readFileSync(new URL(`stk_${mk}.json`, D))); for (const s in d.px) d.px[s] = clean(d.px[s]); const syms = Object.keys(d.px).filter(s => s !== d.idx);
+  d.at = i => { const iso = new Date(d.days[i] * 864e5).toISOString().slice(0, 10); return syms.filter(s => !d.meta[s]?.added || d.meta[s].added <= iso); }; return d; }
+const ret = (a, i, j) => { let p = a[i], q = null; for (let k = j; k > i && q == null; k--) q = a[k]; return p && q ? q / p - 1 : 0; };
+// Rank at month end, trade at the next day's close, hold until the next month's trade.
+export function run(d, mk, pick, n = 20, start = Date.UTC(2002, 0, 1) / 864e5) { const me = monthEnds(d.days).filter(i => d.days[i] >= start && i + 1 < d.days.length), out = []; let held = [];
+  for (let q = 0; q + 1 < me.length; q++) { const i = me[q], u = d.at(i), e = eligible(d.px, u, i); if (e.length < 40) continue; const w = pick(d.px, u, i, n); const a = i + 1, b = me[q + 1] + 1;
+    if (!w.length) { out.push({ day: d.days[b], r: held.length ? -COST[mk] : 0, b: mean(e.map(s => ret(d.px[s], a, b))), turn: held.length ? 1 : 0 }); held = []; continue; } // in cash still counts as a month
+    const turn = 1 - w.filter(s => held.includes(s)).length / Math.max(w.length, held.length || 1); held = w;
+    out.push({ day: d.days[b], r: mean(w.map(s => ret(d.px[s], a, b))) - 2 * turn * COST[mk], b: mean(e.map(s => ret(d.px[s], a, b))), turn }); } return out; }
+export const stats = t => { const x = t.map(m => m.r - m.b), eq = (k) => { let v = 1, hi = 1, dd = 0; for (const m of t) { v *= 1 + m[k]; hi = Math.max(hi, v); dd = Math.min(dd, v / hi - 1); } return [v ** (12 / t.length) - 1, dd]; }, [c, dd] = eq('r'), [cb, db] = eq('b'); return { months: t.length, cagr: c, dd, bench: cb, benchDD: db, excess: mean(x) * 12, t: mean(x) / std(x) * Math.sqrt(x.length), turn: mean(t.map(m => m.turn)) }; };
+export const line = (l, t) => { const s = stats(t), p = x => (100 * x).toFixed(1) + '%'; return `${l.padEnd(26)} n=${String(s.months).padStart(3)} CAGR ${p(s.cagr).padStart(6)} (same stocks ${p(s.bench)}) maxDD ${p(s.dd)} (${p(s.benchDD)}) excess/yr ${p(s.excess).padStart(6)} t=${s.t.toFixed(1)} turnover ${p(s.turn)}`; };
+if (process.argv[2] === 'rule') { const [, , , mk, r] = process.argv, d = load(mk), t = run(d, mk, (px, u, i, n) => top(RULES[r](px, u, i), n)); fs.writeFileSync(new URL(`slow_${mk}_${r}.json`, D), JSON.stringify(t)); console.log(line(`${mk} ${r} 2002-15`, t.filter(m => m.day < SPLIT)) + '\n' + line(`${mk} ${r} 2016-26`, t.filter(m => m.day >= SPLIT))); }

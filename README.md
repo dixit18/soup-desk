@@ -1,8 +1,8 @@
 # Soup Desk
 
-Live Turtle Soup (false-break) signals with a dummy-trading journal. Runs in the browser, with no API key.
+Compare trading strategies, see how each one tested, and try them with dummy money. Runs in the browser, with no API key.
 
-**Tested result: this strategy lost money after costs.** Use it to practise, not to trade real funds. Not financial advice.
+**No strategy here has a proven edge.** Use it to practise, not to trade real funds. Not financial advice.
 
 ## Run
 
@@ -20,7 +20,10 @@ Alerts work only while the page is open. Dummy trades are stored in your browser
 | `js/sim.js` | Trade outcomes, assuming the stop is hit first when a candle touches both |
 | `js/feed.js` | Live candles and reconnection |
 | `js/journal.js` | Dummy trades |
+| `js/slow.js`, `js/strategies.js` | Monthly stock strategies |
+| `js/views.js` | Compare, Stock picks and Learn pages |
 | `research/` | Data download and backtests |
+| `.github/workflows/daily.yml` | Updates `data/signals.json` after each US close |
 
 ## Repeat the tests
 
@@ -30,7 +33,15 @@ for m in BTCUSDT ETHUSDT SOLUSDT PAXGUSDT EURUSDT; do node research/publish.mjs 
 node research/publish.mjs write
 node research/select.mjs report
 npm test
+
+node research/stocks.mjs                      # 25 years of daily stock prices
+for s in refused-us refused-in funds-in winners-in; do node research/slowpub.mjs run $s; done
+node research/slowpub.mjs write
+node research/funds.mjs                       # the Indian fund study
+node research/realworld.mjs                   # real funds, no hindsight
 ```
+
+Stock tests use companies listed today, so they flatter every result. Compare each strategy with its own stock list, never with zero.
 
 `npm test` includes a check that signals stay the same when all later candles are removed. It needs the downloaded data and is skipped without it.
 
