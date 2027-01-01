@@ -1,5 +1,5 @@
-:root{--bg:#eeeaf8;--pane:#fbfaff;--raise:#fff;--ink:#2b2440;--muted:#686080;--line:#ddd7ec;--deep:#cfc2f2;--ondeep:#2b2440;--buy:#25734f;--sell:#b23a63;--buywash:#a9dfc566;--sellwash:#f6bccd66;--rose:#fbdde5;--rose-ink:#b23a63;--lav:#e2daf8;--lav-ink:#6a4fbf;--mint:#d3f0e0;--mint-ink:#25734f;--butter:#fdefc6;--butter-ink:#8a5d00;--sky:#d5e8fa;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1828;--pane:#272236;--raise:#332c46;--ink:#f0ecfa;--muted:#b0a7c8;--line:#3d3553;--deep:#cfc2f2;--ondeep:#2b2440;--buy:#9fe0c0;--sell:#f7a8bf;--buywash:#9fe0c030;--sellwash:#f7a8bf30;--rose:#43293a;--rose-ink:#f7a8bf;--lav:#3a3158;--lav-ink:#cbbcf7;--mint:#25403a;--mint-ink:#9fe0c0;--butter:#443a26;--butter-ink:#f5d88c;--sky:#263a50;color-scheme:dark}}
+:root{--bg:#eeeaf8;--pane:#fbfaff;--raise:#fff;--ink:#2b2440;--muted:#686080;--line:#ddd7ec;--deep:#cfc2f2;--ondeep:#2b2440;--buy:#25734f;--sell:#b23a63;--buywash:#a9dfc566;--sellwash:#f6bccd66;--rose:#fbdde5;--rose-ink:#b23a63;--lav:#e2daf8;--lav-ink:#6a4fbf;--mint:#d3f0e0;--mint-ink:#25734f;--butter:#fdefc6;--butter-ink:#8a5d00;--sky:#d5e8fa;--sky-ink:#1f5f99;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1828;--pane:#272236;--raise:#332c46;--ink:#f0ecfa;--muted:#b0a7c8;--line:#3d3553;--deep:#cfc2f2;--ondeep:#2b2440;--buy:#9fe0c0;--sell:#f7a8bf;--buywash:#9fe0c030;--sellwash:#f7a8bf30;--rose:#43293a;--rose-ink:#f7a8bf;--lav:#3a3158;--lav-ink:#cbbcf7;--mint:#25403a;--mint-ink:#9fe0c0;--butter:#443a26;--butter-ink:#f5d88c;--sky:#263a50;--sky-ink:#a5cff5;color-scheme:dark}}
 [hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
@@ -117,12 +117,12 @@ body:not([data-at=desk]) :is(.rail,.conn,#power){visibility:hidden}
 .lead h2{font-size:clamp(26px,3.4vw,38px);font-stretch:110%}
 .from{font-size:13px;color:var(--muted)}
 .strat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:20px 22px;border-radius:16px;align-items:start}
-.strat.rose,.chips .rose{background:var(--rose)}.strat.lav,.chips .lav{background:var(--lav)}.strat.mint,.chips .mint{background:var(--mint)}.strat.butter,.chips .butter{background:var(--butter)}
+.strat.rose,.chips .rose{background:var(--rose)}.strat.lav,.chips .lav{background:var(--lav)}.strat.mint,.chips .mint{background:var(--mint)}.strat.butter,.chips .butter{background:var(--butter)}.strat.sky,.chips .sky{background:var(--sky)}
 .strat .from,.strat dt,.strat small{color:var(--ink);opacity:.78}
 .strat h3{font-size:20px;margin-bottom:5px}
 .strat dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
 .strat dt{font-size:13px}.strat dd{margin:0;font-size:20px;font-weight:650}.strat dd small{font-size:13px;font-weight:400}
-.verdict{display:grid;gap:7px;justify-items:start;font-size:14px}.verdict strong{font-size:17px}.bad{color:var(--sell)}.mid{color:var(--butter-ink)}
+.verdict{display:grid;gap:7px;justify-items:start;font-size:14px}.verdict strong{font-size:17px}.bad{color:var(--sell)}.good{color:var(--buy)}.mid{color:var(--butter-ink)}
 .card{background:var(--pane);border-radius:16px;padding:20px 22px;display:grid;gap:12px;align-content:start;min-width:0}
 .page .two{gap:12px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{padding:9px 15px;border-radius:99px}.chips [aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink);font-weight:600}
@@ -131,6 +131,9 @@ body:not([data-at=desk]) :is(.rail,.conn,#power){visibility:hidden}
 .buy input,.lab select{background:var(--raise);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;width:160px}
 .ticks{display:flex;gap:8px 18px;flex-wrap:wrap;flex-basis:100%}.ticks input{accent-color:var(--lav-ink)}
 .warnbox{background:var(--butter);border-radius:10px;padding:11px 14px}
+.mintbox{background:var(--mint)}.rosebox{background:var(--rose)}
+.inl{text-decoration:underline;text-underline-offset:3px;padding:0;font-weight:600}
+.words{margin:0;display:grid;gap:3px}.words dt{font-weight:600}.words dd{margin:0 0 9px}
 .steps{margin:0;padding-left:22px;display:grid;gap:11px}
 
 @media(max-width:1080px){.strat{grid-template-columns:1fr 1fr}.verdict{grid-column:1/-1}

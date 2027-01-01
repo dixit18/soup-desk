@@ -37,6 +37,10 @@ npm test
 node research/stocks.mjs                      # 25 years of daily stock prices
 for s in refused-us refused-in funds-in winners-in; do node research/slowpub.mjs run $s; done
 node research/slowpub.mjs write
+SEC_CONTACT=you@example.com node research/sec.mjs   # US investors' filings
+node research/figi.mjs && node research/inv-prices.mjs
+node research/inv-lab.mjs old                 # older years only
+node research/inv-lab.mjs publish             # then slowpub.mjs write
 node research/funds.mjs                       # the Indian fund study
 node research/realworld.mjs                   # real funds, no hindsight
 ```
