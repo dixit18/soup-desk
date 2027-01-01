@@ -1,0 +1,5 @@
+token.txt
+*.token
+.env
+node_modules/
+research/data/
